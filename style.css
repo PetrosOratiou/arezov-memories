@@ -195,19 +195,26 @@ h2 em { font-weight: 300; }
   display: grid; grid-template-columns: .9fr 1.1fr; gap: 4vw; align-items: center;
 }
 /* battleship hits: small animated explosions behind the content */
-.date-feature > :not(.booms):not(.dim) { position: relative; z-index: 1; }
-/* the camera "stopping down" for a moment: everything darkens except around the burst */
-.date-feature > .dim {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), transparent 0, transparent 45px, rgba(4, 7, 20, .3) 110px, rgba(4, 7, 20, .55) 280px);
+.date-feature > :not(.booms) { position: relative; z-index: 1; }
+/* the camera "stopping down": only the background darkens, at once, then recovers slowly */
+.booms .dim {
+  position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), transparent 0, transparent 40px, rgba(4, 7, 20, .35) 120px, rgba(4, 7, 20, .6) 300px);
 }
-.date-feature > .dim.hit { animation: boom-dim .45s ease-out; }
-@keyframes boom-dim { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+.booms .dim.hit { animation: boom-dim 1.6s cubic-bezier(.3, 0, .6, 1) forwards; }
+@keyframes boom-dim { 0% { opacity: 1; } 100% { opacity: 0; } }
 .booms { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .boom { position: absolute; width: 0; height: 0; transform: scale(var(--s, 1)) rotate(var(--r, 0deg)); }
 .boom > *, .boom .fire > * { position: absolute; left: 0; top: 0; }
 /* soft edges and a warm glow (on a wrapper, since clip-path would cut a blur off) */
-.boom .fire { filter: blur(.7px) drop-shadow(0 0 3px rgba(255, 150, 40, .9)) drop-shadow(0 0 10px rgba(255, 110, 20, .55)); }
+.boom .fire { filter: blur(.7px) drop-shadow(0 0 4px rgba(255, 170, 60, .95)) drop-shadow(0 0 14px rgba(255, 120, 20, .75)) drop-shadow(0 0 30px rgba(255, 90, 10, .45)); }
+/* warm light spilling onto the background around the burst */
+.boom .glow {
+  width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, .55) 0%, rgba(255, 130, 40, .25) 35%, transparent 70%);
+  animation: boom-glow .5s ease-out forwards;
+}
+@keyframes boom-glow { 0% { transform: scale(.2); opacity: 1; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.1); opacity: 0; } }
 /* the burst: a yellow star with a white star inside, growing out of a point */
 .boom .star {
   width: 84px; height: 84px; margin: -42px 0 0 -42px;

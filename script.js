@@ -212,10 +212,10 @@
       let html = "";
       for (let i = 0; i < 3; i++) // smoke, behind the burst
         html += `<span class="smoke" style="--x:${rnd(-14, 14).toFixed(0)}px;--y:${rnd(-10, 6).toFixed(0)}px;--delay:${(0.15 + i * 0.06).toFixed(2)}s"></span>`;
-      html += '<span class="fire"><span class="star"></span><span class="star inner"></span></span>';
+      html += '<span class="glow"></span><span class="fire"><span class="star"></span><span class="star inner"></span></span>';
       b.innerHTML = html;
       booms.appendChild(b);
-      // dim the rest of the card for a blink, like a camera adjusting to the flash
+      // darken the background at once; it eases back over a second or two
       dim.style.setProperty("--bx", x + "px");
       dim.style.setProperty("--by", y + "px");
       dim.classList.remove("hit");
