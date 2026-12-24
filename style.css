@@ -199,7 +199,7 @@ h2 em { font-weight: 300; }
 /* the camera "stopping down": only the background darkens, at once, then recovers slowly */
 .booms .dim {
   position: absolute; inset: 0; opacity: 0;
-  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), transparent 0, transparent 40px, rgba(4, 7, 20, .35) 120px, rgba(4, 7, 20, .6) 300px);
+  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), transparent 0, transparent 40px, rgba(4, 7, 20, .15) 120px, rgba(4, 7, 20, .28) 300px);
 }
 .booms .dim.hit { animation: boom-dim 1.6s cubic-bezier(.3, 0, .6, 1) forwards; }
 @keyframes boom-dim { 0% { opacity: 1; } 100% { opacity: 0; } }
