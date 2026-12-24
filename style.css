@@ -195,20 +195,29 @@ h2 em { font-weight: 300; }
   display: grid; grid-template-columns: .9fr 1.1fr; gap: 4vw; align-items: center;
 }
 /* battleship hits: small animated explosions behind the content */
-.date-feature > :not(.booms) { position: relative; z-index: 1; }
+.date-feature > :not(.booms):not(.dim) { position: relative; z-index: 1; }
+/* the camera "stopping down" for a moment: everything darkens except around the burst */
+.date-feature > .dim {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--bx, 50%) var(--by, 50%), transparent 0, transparent 45px, rgba(4, 7, 20, .3) 110px, rgba(4, 7, 20, .55) 280px);
+}
+.date-feature > .dim.hit { animation: boom-dim .45s ease-out; }
+@keyframes boom-dim { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
 .booms { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .boom { position: absolute; width: 0; height: 0; transform: scale(var(--s, 1)) rotate(var(--r, 0deg)); }
-.boom > * { position: absolute; left: 0; top: 0; }
+.boom > *, .boom .fire > * { position: absolute; left: 0; top: 0; }
+/* soft edges and a warm glow (on a wrapper, since clip-path would cut a blur off) */
+.boom .fire { filter: blur(.7px) drop-shadow(0 0 3px rgba(255, 150, 40, .9)) drop-shadow(0 0 10px rgba(255, 110, 20, .55)); }
 /* the burst: a yellow star with a white star inside, growing out of a point */
 .boom .star {
   width: 84px; height: 84px; margin: -42px 0 0 -42px;
-  background: radial-gradient(circle, #fff8d6 0%, #ffe36a 35%, #ffd21f 60%, #ffb800 100%); clip-path: var(--shape);
+  background: radial-gradient(circle, #fff0c8 0%, #ffc94a 35%, #ffa526 62%, #ff7a18 100%); clip-path: var(--shape);
   animation: boom-star .35s cubic-bezier(.2, .9, .3, 1) forwards;
 }
 .boom .star.inner {
   width: 50px; height: 50px; margin: -25px 0 0 -25px;
-  background: radial-gradient(circle, #fff 0%, #fff 45%, rgba(255, 246, 200, .9) 75%, rgba(255, 232, 140, .6) 100%);
-  clip-path: var(--shape-in); filter: blur(1.5px);
+  background: radial-gradient(circle, #fff 0%, #fff 45%, rgba(255, 236, 190, .9) 75%, rgba(255, 205, 120, .6) 100%);
+  clip-path: var(--shape-in);
   animation-duration: .28s;
 }
 /* smoke left behind */

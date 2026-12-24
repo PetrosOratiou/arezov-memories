@@ -181,6 +181,7 @@
   if (booms && !reduced) {
     const CELL = 44; // matches the grid in the section's background
     let timer = null;
+    const dim = fleet.querySelector(".dim");
 
     function boom() {
       const cols = Math.floor(fleet.clientWidth / CELL);
@@ -211,9 +212,15 @@
       let html = "";
       for (let i = 0; i < 3; i++) // smoke, behind the burst
         html += `<span class="smoke" style="--x:${rnd(-14, 14).toFixed(0)}px;--y:${rnd(-10, 6).toFixed(0)}px;--delay:${(0.15 + i * 0.06).toFixed(2)}s"></span>`;
-      html += '<span class="star"></span><span class="star inner"></span>';
+      html += '<span class="fire"><span class="star"></span><span class="star inner"></span></span>';
       b.innerHTML = html;
       booms.appendChild(b);
+      // dim the rest of the card for a blink, like a camera adjusting to the flash
+      dim.style.setProperty("--bx", x + "px");
+      dim.style.setProperty("--by", y + "px");
+      dim.classList.remove("hit");
+      void dim.offsetWidth; // restart the animation
+      dim.classList.add("hit");
       setTimeout(() => b.remove(), 1300);
     }
 
