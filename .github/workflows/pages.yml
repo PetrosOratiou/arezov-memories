@@ -1,0 +1,47 @@
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deployment at a time; don't cancel one that's already running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Collect the public files
+        run: |
+          mkdir _site
+          cp index.html style.css script.js unlock.js robots.txt _site/
+          cp -r photos.enc _site/
+
+      - name: Check that no unencrypted photos are published
+        run: |
+          test -f _site/photos.enc/manifest.json || { echo "photos.enc/manifest.json is missing"; exit 1; }
+          if find _site -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.heic' \) | grep .; then
+            echo "Unencrypted images found above: refusing to publish."; exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

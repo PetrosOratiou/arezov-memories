@@ -24,6 +24,19 @@ then open http://localhost:8000
 
 ## Publishing
 
-Upload everything except `photos/`, `tools/` and `changes.md`: `index.html`,
-`style.css`, `script.js`, `unlock.js`, `robots.txt` and `photos.enc/`.
-It must be served over https (browsers only allow decryption on secure pages).
+Every push to `main` publishes the site with GitHub Pages
+(`.github/workflows/pages.yml`). Only `index.html`, `style.css`, `script.js`,
+`unlock.js`, `robots.txt` and `photos.enc/` are published, and the workflow
+refuses to deploy if any unencrypted image is among them.
+
+One-time setup on GitHub:
+
+1. Repo **Settings → Pages → Source: GitHub Actions**.
+2. Same page, **Custom domain**: enter your domain, then tick **Enforce HTTPS**
+   once the certificate is ready. (With an Actions workflow a `CNAME` file is
+   not used; the domain lives in this setting.)
+3. At your DNS provider: for a subdomain add a `CNAME` record pointing to
+   `<your-github-username>.github.io`; for the bare domain add GitHub's Pages
+   `A`/`AAAA` records (see GitHub's "Managing a custom domain" docs).
+
+The page must be served over https: browsers only allow decryption on secure pages.
