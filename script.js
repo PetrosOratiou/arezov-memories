@@ -192,7 +192,7 @@
       b.className = "boom";
       b.style.left = x + "px";
       b.style.top = y + "px";
-      b.style.setProperty("--s", (0.8 + Math.random() * 0.6).toFixed(2));
+      b.style.setProperty("--s", (0.6 + Math.random() * 0.4).toFixed(2));
       const rnd = (a, b) => a + Math.random() * (b - a);
       b.style.setProperty("--r", rnd(0, 360).toFixed(0) + "deg");
       // star outline: alternating long and short points, slightly uneven like a cartoon burst
@@ -210,11 +210,11 @@
       b.style.setProperty("--shape-in", star(pts, 22));
       let html = "";
       for (let i = 0; i < 3; i++) // smoke, behind the burst
-        html += `<span class="smoke" style="--x:${rnd(-14, 14).toFixed(0)}px;--y:${rnd(-10, 6).toFixed(0)}px;--delay:${(0.3 + i * 0.12).toFixed(2)}s"></span>`;
+        html += `<span class="smoke" style="--x:${rnd(-14, 14).toFixed(0)}px;--y:${rnd(-10, 6).toFixed(0)}px;--delay:${(0.15 + i * 0.06).toFixed(2)}s"></span>`;
       html += '<span class="star"></span><span class="star inner"></span>';
       b.innerHTML = html;
       booms.appendChild(b);
-      setTimeout(() => b.remove(), 2200);
+      setTimeout(() => b.remove(), 1300);
     }
 
     function loop() {
