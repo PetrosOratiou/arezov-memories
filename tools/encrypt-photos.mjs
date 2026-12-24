@@ -2,8 +2,13 @@
 // Encrypts every photo in photos/ into photos.enc/ so the page can be hosted
 // publicly: only someone with the password can decrypt them in the browser.
 //
-//   node tools/encrypt-photos.mjs            (asks for the password, hidden)
+//   node tools/encrypt-photos.mjs --generate (makes a random password and prints it)
+//   node tools/encrypt-photos.mjs            (asks for your own password, hidden)
 //   ALBUM_PASSWORD=... node tools/encrypt-photos.mjs
+//
+// Use at least 8 RANDOM characters (letters and digits), e.g. from --generate.
+// The encrypted files are public, so anyone can try guesses offline; 8 random
+// characters take centuries to guess, but words or names fall in minutes.
 //
 // Format (read by script.js):
 //   photos.enc/manifest.json  { v, iterations, salt, check, files }
@@ -11,7 +16,7 @@
 // The key is PBKDF2-SHA256(password, salt, iterations). `check` is a known
 // string encrypted with the key, so a wrong password is detected instantly.
 
-import { createCipheriv, pbkdf2Sync, randomBytes } from "node:crypto";
+import { createCipheriv, pbkdf2Sync, randomBytes, randomInt } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +26,15 @@ const SRC = join(ROOT, "photos");
 const OUT = join(ROOT, "photos.enc");
 const ITERATIONS = 600_000;
 const CHECK_TEXT = "arezov-memories-ok";
+const MIN_LENGTH = 8;
+// letters and digits without look-alikes (0/O, 1/l/I), easy to read out loud
+const ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generatePassword(length = MIN_LENGTH) {
+  let out = "";
+  while (out.length < length) out += ALPHABET[randomInt(ALPHABET.length)];
+  return out;
+}
 
 function askHidden(question) {
   return new Promise((resolve, reject) => {
@@ -55,13 +69,16 @@ function encrypt(key, data) {
 }
 
 let password = process.env.ALBUM_PASSWORD;
-if (!password) {
+const generated = process.argv.includes("--generate");
+if (generated) {
+  password = generatePassword();
+} else if (!password) {
   password = await askHidden("Album password: ");
   const again = await askHidden("Repeat password: ");
   if (password !== again) { console.error("Passwords don't match."); process.exit(1); }
 }
-if (password.length < 10) {
-  console.error("Use at least 10 characters: the encrypted files are public, so a short password can be guessed offline.");
+if (password.length < MIN_LENGTH) {
+  console.error(`Use at least ${MIN_LENGTH} random characters (or run with --generate): the encrypted files are public, so a short password can be guessed offline.`);
   process.exit(1);
 }
 
@@ -85,3 +102,7 @@ writeFileSync(join(OUT, "manifest.json"), JSON.stringify({
 }, null, 2) + "\n");
 
 console.log(`Encrypted ${photos.length} photos into photos.enc/`);
+if (generated) {
+  console.log(`\nYour password:  ${password}\n`);
+  console.log("Write it down now: it isn't saved anywhere, and the photos can't be opened without it.");
+}
