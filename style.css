@@ -59,7 +59,10 @@ h2 em { font-weight: 300; }
 .hero {
   min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; position: relative; padding: 4rem 1.5rem; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, #fff6ee 0%, var(--paper) 55%, var(--paper-2) 100%);
+  /* the bottom fades into the page colour, so there's no hard edge with the next section */
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--paper) 100%),
+    radial-gradient(ellipse at 50% 40%, #fff6ee 0%, var(--paper) 55%, var(--paper-2) 100%);
 }
 .eyebrow { font-family: var(--hand); font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--ink-soft); }
 .hero-title { font-weight: 300; line-height: .85; margin: .4rem 0 1.4rem; }
