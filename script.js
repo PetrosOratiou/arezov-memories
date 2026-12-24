@@ -185,33 +185,33 @@
     function boom() {
       const cols = Math.floor(fleet.clientWidth / CELL);
       const rows = Math.floor(fleet.clientHeight / CELL);
-      // pick a grid square that isn't hidden under one of the photos
-      const box = fleet.getBoundingClientRect();
-      const photos = [...fleet.querySelectorAll(".feature-photos .photo")].map((p) => p.getBoundingClientRect());
-      let x, y;
-      for (let tries = 0; tries < 12; tries++) {
-        x = (Math.floor(Math.random() * cols) + 0.5) * CELL;
-        y = (Math.floor(Math.random() * rows) + 0.5) * CELL;
-        const hidden = photos.some((r) => box.left + x > r.left - 20 && box.left + x < r.right + 20 && box.top + y > r.top - 20 && box.top + y < r.bottom + 20);
-        if (!hidden) break;
-      }
+      // any square in the card; bursts sit behind the text and photos
+      const x = (Math.floor(Math.random() * cols) + 0.5) * CELL;
+      const y = (Math.floor(Math.random() * rows) + 0.5) * CELL;
       const b = document.createElement("span");
       b.className = "boom";
       b.style.left = x + "px";
       b.style.top = y + "px";
       b.style.setProperty("--s", (0.8 + Math.random() * 0.6).toFixed(2));
       const rnd = (a, b) => a + Math.random() * (b - a);
+      b.style.setProperty("--r", rnd(0, 360).toFixed(0) + "deg");
+      // star outline: alternating long and short points, slightly uneven like a cartoon burst
+      const star = (pts, inner) => {
+        const out = [];
+        for (let i = 0; i < pts * 2; i++) {
+          const ang = (Math.PI / pts) * i;
+          const rad = i % 2 ? inner : rnd(44, 50);
+          out.push(`${(50 + rad * Math.sin(ang)).toFixed(1)}% ${(50 - rad * Math.cos(ang)).toFixed(1)}%`);
+        }
+        return `polygon(${out.join(",")})`;
+      };
+      const pts = 8 + Math.floor(Math.random() * 3);
+      b.style.setProperty("--shape", star(pts, 24));
+      b.style.setProperty("--shape-in", star(pts, 22));
       let html = "";
-      for (let i = 0; i < 2; i++) // smoke, behind everything
-        html += `<span class="smoke" style="--x:${rnd(-10, 10).toFixed(0)}px;--y:${rnd(-8, 4).toFixed(0)}px;--delay:${(0.25 + i * 0.15).toFixed(2)}s"></span>`;
-      html += '<span class="flash"></span><span class="ring"></span>';
-      for (let i = 0; i < 5; i++) // fire puffs: one in the middle, others around it
-        html += `<span class="puff" style="--w:${(i ? rnd(18, 30) : 36).toFixed(0)}px;--x:${(i ? rnd(-16, 16) : 0).toFixed(0)}px;--y:${(i ? rnd(-14, 12) : 0).toFixed(0)}px;--delay:${(i ? rnd(0.02, 0.12) : 0).toFixed(2)}s"></span>`;
-      const n = 9 + Math.floor(Math.random() * 5);
-      for (let i = 0; i < n; i++) {
-        const a = (360 / n) * i + rnd(-12, 12);
-        html += `<span class="spark" style="--a:${a.toFixed(0)}deg;--d:${rnd(44, 80).toFixed(0)}px"></span>`;
-      }
+      for (let i = 0; i < 3; i++) // smoke, behind the burst
+        html += `<span class="smoke" style="--x:${rnd(-14, 14).toFixed(0)}px;--y:${rnd(-10, 6).toFixed(0)}px;--delay:${(0.3 + i * 0.12).toFixed(2)}s"></span>`;
+      html += '<span class="star"></span><span class="star inner"></span>';
       b.innerHTML = html;
       booms.appendChild(b);
       setTimeout(() => b.remove(), 2200);

@@ -197,59 +197,36 @@ h2 em { font-weight: 300; }
 /* battleship hits: small animated explosions behind the content */
 .date-feature > :not(.booms) { position: relative; z-index: 1; }
 .booms { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.boom { position: absolute; width: 0; height: 0; transform: scale(var(--s, 1)); }
-.boom > * { position: absolute; left: 0; top: 0; border-radius: 50%; }
-/* bright first instant */
-.boom .flash {
-  width: 120px; height: 120px; margin: -60px 0 0 -60px;
-  background: radial-gradient(circle, #fffef2 0%, #fff3b0 18%, rgba(255, 196, 90, .55) 42%, transparent 68%);
-  animation: boom-flash .3s ease-out forwards;
+.boom { position: absolute; width: 0; height: 0; transform: scale(var(--s, 1)) rotate(var(--r, 0deg)); }
+.boom > * { position: absolute; left: 0; top: 0; }
+/* the burst: a yellow star with a white star inside, growing out of a point */
+.boom .star {
+  width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  background: #ffd21f; clip-path: var(--shape);
+  animation: boom-star .7s cubic-bezier(.2, .9, .3, 1) forwards;
 }
-/* shockwave */
-.boom .ring {
-  width: 44px; height: 44px; margin: -22px 0 0 -22px;
-  border: 2px solid rgba(255, 214, 150, .9);
-  animation: boom-ring .6s ease-out forwards;
+.boom .star.inner {
+  width: 50px; height: 50px; margin: -25px 0 0 -25px;
+  background: #fff; clip-path: var(--shape-in);
+  animation-duration: .55s;
 }
-/* lumpy fireball: a few puffs, each offset and sized differently */
-.boom .puff {
-  width: var(--w, 30px); height: var(--w, 30px);
-  margin: calc(var(--w, 30px) / -2 + var(--y, 0px)) 0 0 calc(var(--w, 30px) / -2 + var(--x, 0px));
-  background: radial-gradient(circle at 40% 38%, #fff6cf 0%, #ffd25a 22%, #ff8a2a 48%, #e0431f 72%, rgba(150, 30, 20, .0) 76%);
-  opacity: 0;
-  animation: boom-puff .9s cubic-bezier(.15, .8, .3, 1) var(--delay, 0s) forwards;
-}
-/* sparks fly past the fire, drawn on top */
-.boom .spark {
-  width: 3px; height: 18px; margin-left: -1.5px; border-radius: 3px;
-  background: linear-gradient(#fffbe0, #ffc04a 45%, rgba(255, 110, 40, 0));
-  box-shadow: 0 0 6px rgba(255, 190, 90, .9);
-  transform-origin: 50% 0;
-  animation: boom-spark .7s cubic-bezier(.1, .7, .3, 1) forwards;
-}
-/* smoke rises and spreads after the fire */
+/* smoke left behind */
 .boom .smoke {
-  width: 46px; height: 46px; margin: calc(-23px + var(--y, 0px)) 0 0 calc(-23px + var(--x, 0px));
-  background: radial-gradient(circle, rgba(190, 200, 220, .5) 0%, rgba(150, 165, 195, .25) 45%, transparent 70%);
-  opacity: 0; animation: boom-smoke 1.9s ease-out var(--delay, .3s) forwards;
+  width: 40px; height: 40px; border-radius: 50%;
+  margin: calc(-20px + var(--y, 0px)) 0 0 calc(-20px + var(--x, 0px));
+  background: radial-gradient(circle, rgba(200, 205, 215, .55) 0%, rgba(160, 170, 190, .3) 45%, transparent 70%);
+  opacity: 0; animation: boom-smoke 1.8s ease-out var(--delay, .3s) forwards;
 }
-@keyframes boom-flash { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
-@keyframes boom-ring { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(3.6); opacity: 0; border-width: .5px; } }
-@keyframes boom-puff {
-  0% { transform: scale(.15); opacity: 1; filter: brightness(1.5); }
-  30% { transform: scale(1.1); opacity: 1; filter: brightness(1.15); }
-  70% { opacity: .8; filter: brightness(.75) saturate(.8); }
-  100% { transform: scale(1.5) translateY(-10px); opacity: 0; filter: brightness(.45) saturate(.5); }
-}
-@keyframes boom-spark {
-  0% { transform: rotate(var(--a)) translateY(6px) scaleY(.4); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: rotate(var(--a)) translateY(var(--d, 60px)) scaleY(.8); opacity: 0; }
+@keyframes boom-star {
+  0% { transform: scale(0); opacity: 1; }
+  40% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
 }
 @keyframes boom-smoke {
-  0% { transform: scale(.5) translateY(0); opacity: 0; }
+  0% { transform: scale(.4) translateY(0); opacity: 0; }
   20% { opacity: 1; }
-  100% { transform: scale(2.6) translateY(-50px); opacity: 0; }
+  100% { transform: scale(2.2) translateY(-40px); opacity: 0; }
 }
 .feature-copy .date-stamp { color: var(--blush); }
 .feature-copy h3 { font-weight: 400; font-style: italic; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.02; margin: .3rem 0 1.2rem; }
