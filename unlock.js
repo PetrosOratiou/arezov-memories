@@ -16,8 +16,11 @@
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
   const say = (text) => { msg.textContent = text; };
+  // the form starts hidden when a key is remembered (see the script in <head>)
+  const showForm = () => document.documentElement.classList.remove("remembered");
 
   if (!window.crypto || !crypto.subtle) {
+    showForm();
     say("This page needs a secure (https) connection to open.");
     button.disabled = true;
     return;
@@ -28,6 +31,7 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((m) => { manifest = m; })
     .catch(() => {
+      showForm();
       say(location.protocol === "file:"
         ? "Open this page through a web server, not as a file."
         : "Couldn't load the photos. Try refreshing.");
@@ -88,12 +92,13 @@
   // remembered on this device?
   manifestReady.then(async () => {
     const saved = manifest && localStorage.getItem(STORE);
-    if (!saved) return input.focus();
+    if (!saved) { showForm(); return input.focus(); }
     try {
       const key = await importRaw(saved);
       if (await keyIsRight(key)) return open(key);
     } catch { /* fall through */ }
     localStorage.removeItem(STORE);
+    showForm();
     input.focus();
   });
 

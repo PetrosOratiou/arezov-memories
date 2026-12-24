@@ -375,4 +375,16 @@ body.locked .name span { animation-play-state: paused; }
 .gate-note span { display: block; margin-top: .35rem; font-family: var(--hand); font-size: 1.45rem; color: var(--rose); }
 .shake { animation: shake .45s; }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+/* remembered: no password form, just the paper cover until the key checks out.
+   A spinner fades in only if that takes a noticeable moment. */
+html.remembered .gate-card { visibility: hidden; }
+html.remembered .gate { transition-duration: .4s; }
+.gate-spinner {
+  display: none; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; border: 3px solid rgba(176, 48, 72, .15); border-top-color: var(--rose);
+}
+html.remembered .gate-spinner { display: block; opacity: 0; animation: gate-spin .8s linear infinite, gate-spinner-in .3s ease .6s forwards; }
+.gate.open .gate-spinner { animation: none; opacity: 0; }
+@keyframes gate-spin { to { transform: rotate(360deg); } }
+@keyframes gate-spinner-in { to { opacity: 1; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

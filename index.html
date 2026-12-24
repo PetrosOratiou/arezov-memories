@@ -16,10 +16,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // remembered on this device: hide the password form from the first paint
+      try { if (localStorage.getItem("arezov-memories-key")) document.documentElement.classList.add("remembered"); } catch (e) {}
+    </script>
   </head>
   <body class="locked">
     <!-- Password gate: photos are encrypted; see unlock.js -->
     <div class="gate" id="gate">
+      <div class="gate-spinner" aria-hidden="true"></div>
       <form class="gate-card" autocomplete="on">
         <p class="eyebrow">a little scrapbook of us</p>
         <h1 class="gate-title">just for <em>us two</em></h1>
@@ -575,7 +580,7 @@
         <p class="reveal">
           More than all of these pictures could ever say. You make every day special, even the boring things I love to do with you. I can't believe I have such an amazing and cute girlfriend!
         </p>
-        <p class="reveal">Here's to filling a hundred more albums.</p>
+        <p class="reveal">Here's to a new year together.</p>
         <div class="stats reveal">
           <div><b data-count="43">0</b><span>photos</span></div>
           <div><b data-count="6">0</b><span>months</span></div>
