@@ -175,6 +175,60 @@
   lb.addEventListener("click", (e) => { if (e.target !== lbImg) closeLb(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
 
+  /* ---------- battleship hits ---------- */
+  const fleet = document.querySelector(".date-feature");
+  const booms = fleet && fleet.querySelector(".booms");
+  if (booms && !reduced) {
+    const CELL = 44; // matches the grid in the section's background
+    let timer = null;
+
+    function boom() {
+      const cols = Math.floor(fleet.clientWidth / CELL);
+      const rows = Math.floor(fleet.clientHeight / CELL);
+      // pick a grid square that isn't hidden under one of the photos
+      const box = fleet.getBoundingClientRect();
+      const photos = [...fleet.querySelectorAll(".feature-photos .photo")].map((p) => p.getBoundingClientRect());
+      let x, y;
+      for (let tries = 0; tries < 12; tries++) {
+        x = (Math.floor(Math.random() * cols) + 0.5) * CELL;
+        y = (Math.floor(Math.random() * rows) + 0.5) * CELL;
+        const hidden = photos.some((r) => box.left + x > r.left - 20 && box.left + x < r.right + 20 && box.top + y > r.top - 20 && box.top + y < r.bottom + 20);
+        if (!hidden) break;
+      }
+      const b = document.createElement("span");
+      b.className = "boom";
+      b.style.left = x + "px";
+      b.style.top = y + "px";
+      b.style.setProperty("--s", (0.8 + Math.random() * 0.6).toFixed(2));
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      let html = "";
+      for (let i = 0; i < 2; i++) // smoke, behind everything
+        html += `<span class="smoke" style="--x:${rnd(-10, 10).toFixed(0)}px;--y:${rnd(-8, 4).toFixed(0)}px;--delay:${(0.25 + i * 0.15).toFixed(2)}s"></span>`;
+      html += '<span class="flash"></span><span class="ring"></span>';
+      for (let i = 0; i < 5; i++) // fire puffs: one in the middle, others around it
+        html += `<span class="puff" style="--w:${(i ? rnd(18, 30) : 36).toFixed(0)}px;--x:${(i ? rnd(-16, 16) : 0).toFixed(0)}px;--y:${(i ? rnd(-14, 12) : 0).toFixed(0)}px;--delay:${(i ? rnd(0.02, 0.12) : 0).toFixed(2)}s"></span>`;
+      const n = 9 + Math.floor(Math.random() * 5);
+      for (let i = 0; i < n; i++) {
+        const a = (360 / n) * i + rnd(-12, 12);
+        html += `<span class="spark" style="--a:${a.toFixed(0)}deg;--d:${rnd(44, 80).toFixed(0)}px"></span>`;
+      }
+      b.innerHTML = html;
+      booms.appendChild(b);
+      setTimeout(() => b.remove(), 2200);
+    }
+
+    function loop() {
+      boom();
+      if (Math.random() < 0.3) setTimeout(boom, 160); // the odd double hit
+      timer = setTimeout(loop, 500 + Math.random() * 700);
+    }
+
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) loop();
+      else if (!e.isIntersecting) { clearTimeout(timer); timer = null; }
+    }).observe(fleet);
+  }
+
   /* ---------- love button ---------- */
   const btn = document.querySelector(".love-btn");
   const reply = document.querySelector(".love-reply");
