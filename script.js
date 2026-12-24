@@ -131,11 +131,25 @@
   const lbCap = lb.querySelector(".lb-cap");
   let lastFocus = null;
 
+  const tidy = (t) => t.replace(/\s+/g, " ").trim();
+
   function captionFor(fig) {
+    // a figure can carry a longer story for the zoomed view
+    if (fig.dataset.zoom) return tidy(fig.dataset.zoom);
     const cap = fig.querySelector("figcaption");
-    if (cap) return cap.textContent.replace(/\s+/g, " ").trim();
+    if (cap) {
+      // captions with a label (e.g. "pool night", "Road trip rule #1"):
+      // join label and text as "label. Text"
+      const label = cap.querySelector(".tag, b");
+      if (!label) return tidy(cap.textContent);
+      const rest = cap.cloneNode(true);
+      rest.querySelector(".tag, b").remove();
+      const head = tidy(label.textContent);
+      const body = tidy(rest.textContent).replace(/^([^A-Za-z]*)([a-z])/, (_, pre, c) => pre + c.toUpperCase());
+      return (/[.!?]$/.test(head) ? head : head + ".") + " " + body;
+    }
     const row = fig.closest(".date-row");
-    if (row) return row.querySelector("h3").textContent + " — " + row.querySelector(".date-copy p").textContent;
+    if (row) return tidy(row.querySelector("h3").textContent) + " — " + tidy(row.querySelector(".date-copy p").textContent);
     return "";
   }
   function openLb(fig) {
