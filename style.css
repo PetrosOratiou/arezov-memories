@@ -320,6 +320,8 @@ body.locked .name span { animation-play-state: paused; }
 .remember { font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); display: flex; gap: .5rem; align-items: center; justify-content: center; cursor: pointer; }
 .remember input { accent-color: var(--wine); }
 .gate-msg { font-family: var(--hand); font-size: 1.5rem; color: var(--rose); min-height: 2rem; }
+.gate-note { font-family: var(--sans); font-size: .85rem; line-height: 1.5; color: var(--ink-soft); max-width: 30ch; margin: 0 auto; }
+.gate-note span { display: block; margin-top: .35rem; font-family: var(--hand); font-size: 1.45rem; color: var(--rose); }
 .shake { animation: shake .45s; }
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
