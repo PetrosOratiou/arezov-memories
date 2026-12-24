@@ -16,16 +16,32 @@
   }
   const snow = document.querySelector(".snow");
   if (snow && !reduced) {
-    for (let i = 0; i < 50; i++) {
-      const s = document.createElement("span");
-      const size = 2 + Math.random() * 4;
-      s.style.width = s.style.height = size + "px";
-      s.style.left = Math.random() * 100 + "%";
-      s.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
-      s.style.animationDuration = 8 + Math.random() * 10 + "s";
-      s.style.animationDelay = -Math.random() * 18 + "s";
-      snow.appendChild(s);
+    // flakes fall the full height of the section at a steady speed, however tall it is
+    const flakes = [];
+    function layoutSnow() {
+      const h = snow.clientHeight;
+      const screens = Math.max(1, h / innerHeight);
+      snow.style.setProperty("--fall", h + 20 + "px");
+      while (flakes.length < Math.round(50 * screens)) {
+        const s = document.createElement("span");
+        const size = 2 + Math.random() * 4;
+        s.style.width = s.style.height = size + "px";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+        s.dataset.speed = 8 + Math.random() * 10; // seconds per screen height
+        s.dataset.phase = Math.random();
+        snow.appendChild(s);
+        flakes.push(s);
+      }
+      for (const s of flakes) {
+        const dur = s.dataset.speed * screens;
+        s.style.animationDuration = dur + "s";
+        s.style.animationDelay = -s.dataset.phase * dur + "s";
+      }
     }
+    layoutSnow();
+    addEventListener("load", layoutSnow);
+    addEventListener("resize", layoutSnow);
   }
 
   /* ---------- reveal on scroll ---------- */

@@ -278,7 +278,7 @@ h2 em { font-weight: 300; }
 .village-grid .photo.food img { aspect-ratio: 4/3; }
 .snow { position: absolute; inset: 0; pointer-events: none; }
 .snow span { position: absolute; top: -10px; background: #fff; border-radius: 50%; opacity: .7; animation: snow linear infinite; }
-@keyframes snow { to { transform: translate(var(--dx, 20px), 110vh); } }
+@keyframes snow { to { transform: translate(var(--dx, 20px), var(--fall, 110vh)); } }
 .cozy h2 { position: relative; z-index: 1; }
 
 /* ---------- finale ---------- */
