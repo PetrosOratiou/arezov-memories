@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noimageindex" />
     <title>For Arezov ♥</title>
     <link
       rel="icon"
@@ -16,7 +17,19 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
+  <body class="locked">
+    <!-- Password gate: photos are encrypted; see unlock.js -->
+    <div class="gate" id="gate">
+      <form class="gate-card" autocomplete="on">
+        <p class="eyebrow">a little scrapbook of us</p>
+        <h1 class="gate-title">just for <em>us two</em></h1>
+        <label for="pw" class="sr-only">Password</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" placeholder="our password" required />
+        <label class="remember"><input type="checkbox" id="remember" /> remember me on this device</label>
+        <button type="submit">Open ♥</button>
+        <p class="gate-msg" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="progress" aria-hidden="true"><span></span><i>♥</i></div>
 
     <!-- ============ HERO ============ -->
@@ -70,7 +83,7 @@
       <div class="stack">
         <figure class="photo reveal">
           <img
-            src="photos/20260613_185535.jpg"
+            data-enc="20260613_185535.jpg"
             alt="Arezov looking out over a hillside village"
             loading="lazy"
           />
@@ -78,7 +91,7 @@
         </figure>
         <figure class="photo reveal tilt-r">
           <img
-            src="photos/20260621_015839.jpg"
+            data-enc="20260621_015839.jpg"
             alt="Cozy selfie on the couch"
             loading="lazy"
           />
@@ -86,7 +99,7 @@
         </figure>
         <figure class="photo reveal tilt-l">
           <img
-            src="photos/20260625_201210.jpg"
+            data-enc="20260625_201210.jpg"
             alt="Summer selfie together"
             loading="lazy"
           />
@@ -94,7 +107,7 @@
         </figure>
         <figure class="photo reveal">
           <img
-            src="photos/IMG_20260627_185824_000.jpg"
+            data-enc="IMG_20260627_185824_000.jpg"
             alt="Selfie together on the grass"
             loading="lazy"
           />
@@ -117,7 +130,7 @@
       <div class="wall">
         <figure class="polaroid" data-speed="-0.06" style="--r: -4deg">
           <img
-            src="photos/20260620_225404.jpg"
+            data-enc="20260620_225404.jpg"
             alt="Extreme close-up silly face"
             loading="lazy"
           />
@@ -125,7 +138,7 @@
         </figure>
         <figure class="polaroid" data-speed="0.05" style="--r: 3deg">
           <img
-            src="photos/20260815_144438.jpg"
+            data-enc="20260815_144438.jpg"
             alt="Mid-gesture by the lake"
             loading="lazy"
           />
@@ -133,7 +146,7 @@
         </figure>
         <figure class="polaroid" data-speed="-0.03" style="--r: -2deg">
           <img
-            src="photos/20260808_121854.jpg"
+            data-enc="20260808_121854.jpg"
             alt="Peeking out from behind the rocks"
             loading="lazy"
           />
@@ -141,7 +154,7 @@
         </figure>
         <figure class="polaroid" data-speed="0.07" style="--r: 5deg">
           <img
-            src="photos/20260819_142210.jpg"
+            data-enc="20260819_142210.jpg"
             alt="Low-angle selfie with blue sky"
             loading="lazy"
           />
@@ -149,7 +162,7 @@
         </figure>
         <figure class="polaroid" data-speed="-0.05" style="--r: -5deg">
           <img
-            src="photos/20260819_151033.jpg"
+            data-enc="20260819_151033.jpg"
             alt="Unimpressed look at her phone"
             loading="lazy"
           />
@@ -157,7 +170,7 @@
         </figure>
         <figure class="polaroid" data-speed="0.04" style="--r: 2deg">
           <img
-            src="photos/20260819_004930.jpg"
+            data-enc="20260819_004930.jpg"
             alt="Matching face masks"
             loading="lazy"
           />
@@ -170,7 +183,7 @@
           data-zoom="Cold night, my jacket. I told you I was taking a picture… (It was a video.)"
         >
           <img
-            src="photos/20260820_004827.jpg"
+            data-enc="20260820_004827.jpg"
             alt="Arezov at night, wearing his jacket with the hood up"
             loading="lazy"
           />
@@ -178,7 +191,7 @@
         </figure>
         <figure class="polaroid" data-speed="0.06" style="--r: 4deg">
           <img
-            src="photos/20261123_210147.jpg"
+            data-enc="20261123_210147.jpg"
             alt="Wearing a headlamp on the couch"
             loading="lazy"
           />
@@ -186,7 +199,7 @@
         </figure>
         <figure class="polaroid" data-speed="-0.04" style="--r: -6deg">
           <img
-            src="photos/20261203_092104.jpg"
+            data-enc="20261203_092104.jpg"
             alt="Collapsed over the bed"
             loading="lazy"
           />
@@ -194,7 +207,7 @@
         </figure>
         <figure class="polaroid small" data-speed="0.08" style="--r: 7deg">
           <img
-            src="photos/IMG-20260902-WA0024.jpg"
+            data-enc="IMG-20260902-WA0024.jpg"
             alt="Boyfriend's silly face in pink light"
             loading="lazy"
           />
@@ -219,7 +232,7 @@
           </div>
           <figure class="h-card">
             <img
-              src="photos/20260815_100332.jpg"
+              data-enc="20260815_100332.jpg"
               alt="Kiss on the cheek in the car"
               loading="lazy"
             />
@@ -229,7 +242,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260815_144747.jpg"
+              data-enc="20260815_144747.jpg"
               alt="Smiling by the lake"
               loading="lazy"
             />
@@ -239,7 +252,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260816_1832311.jpg"
+              data-enc="20260816_1832311.jpg"
               alt="Lake view from above through the trees"
               loading="lazy"
             />
@@ -249,7 +262,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260815_152841.jpg"
+              data-enc="20260815_152841.jpg"
               alt="Reading the menu at a café"
               loading="lazy"
             />
@@ -259,7 +272,7 @@
           </figure>
           <figure class="h-card wide">
             <img
-              src="photos/20260816_183437.jpg"
+              data-enc="20260816_183437.jpg"
               alt="Selfie together on the grass"
               loading="lazy"
             />
@@ -267,7 +280,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260817_153442.jpg"
+              data-enc="20260817_153442.jpg"
               alt="A salmon breakfast wrap"
               loading="lazy"
             />
@@ -277,7 +290,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260819_142152.jpg"
+              data-enc="20260819_142152.jpg"
               alt="Kiss on the head"
               loading="lazy"
             />
@@ -285,7 +298,7 @@
           </figure>
           <figure class="h-card">
             <img
-              src="photos/20260819_191450.jpg"
+              data-enc="20260819_191450.jpg"
               alt="Playing mini golf"
               loading="lazy"
             />
@@ -312,7 +325,7 @@
       <div class="bento">
         <figure class="tile t-a reveal">
           <img
-            src="photos/20261011_165437.jpg"
+            data-enc="20261011_165437.jpg"
             alt="Lining up a shot at the pool table"
             loading="lazy"
           />
@@ -322,7 +335,7 @@
         </figure>
         <figure class="tile t-b reveal">
           <img
-            src="photos/20261011_165506.jpg"
+            data-enc="20261011_165506.jpg"
             alt="Selfie at the pool hall"
             loading="lazy"
           />
@@ -332,7 +345,7 @@
         </figure>
         <figure class="tile t-e reveal">
           <img
-            src="photos/20261015_152230.jpg"
+            data-enc="20261015_152230.jpg"
             alt="Studying together with laptops"
             loading="lazy"
           />
@@ -342,7 +355,7 @@
         </figure>
         <figure class="tile t-f reveal">
           <img
-            src="photos/20261024_131820.jpg"
+            data-enc="20261024_131820.jpg"
             alt="Making something at a festival stall"
             loading="lazy"
           />
@@ -352,7 +365,7 @@
         </figure>
         <figure class="tile t-g reveal">
           <img
-            src="photos/20260818_230413.jpg"
+            data-enc="20260818_230413.jpg"
             alt="Home-cooked beef stew on the table"
             loading="lazy"
           />
@@ -362,7 +375,7 @@
         </figure>
         <figure class="tile t-h reveal">
           <img
-            src="photos/20261203_181057.jpg"
+            data-enc="20261203_181057.jpg"
             alt="Selfie in a big crowded hall"
             loading="lazy"
           />
@@ -383,7 +396,7 @@
       <article class="date-row">
         <div class="date-img">
           <img
-            src="photos/IMG-20260804-WA0000.jpg"
+            data-enc="IMG-20260804-WA0000.jpg"
             alt="Dinner date in a red-lit restaurant"
             loading="lazy"
           />
@@ -399,7 +412,7 @@
       <article class="date-row flip">
         <div class="date-img">
           <img
-            src="photos/20261017_235837.jpg"
+            data-enc="20261017_235837.jpg"
             alt="Arezov at a restaurant at night"
             loading="lazy"
           />
@@ -424,7 +437,7 @@
         <div class="feature-photos">
           <figure class="photo reveal tilt-l">
             <img
-              src="photos/20261102_223712.jpg"
+              data-enc="20261102_223712.jpg"
               alt="Homemade battleships board by candlelight"
               loading="lazy"
             />
@@ -432,7 +445,7 @@
           </figure>
           <figure class="photo reveal tilt-r">
             <img
-              src="photos/20261102_225218.jpg"
+              data-enc="20261102_225218.jpg"
               alt="Arezov with the battleships board and the sushi fleet"
               loading="lazy"
             />
@@ -443,7 +456,7 @@
       <article class="date-row">
         <div class="date-img">
           <img
-            src="photos/20261114_185833.jpg"
+            data-enc="20261114_185833.jpg"
             alt="Night selfie under the city lights"
             loading="lazy"
           />
@@ -457,7 +470,7 @@
       <article class="date-row flip">
         <div class="date-img">
           <img
-            src="photos/20261114_2116510.jpg"
+            data-enc="20261114_2116510.jpg"
             alt="Cheers with a beer at dinner"
             loading="lazy"
           />
@@ -471,7 +484,7 @@
       <article class="date-row">
         <div class="date-img">
           <img
-            src="photos/20261203_225231.jpg"
+            data-enc="20261203_225231.jpg"
             alt="Arezov in purple light at a bar"
             loading="lazy"
           />
@@ -492,7 +505,7 @@
       <div class="cozy-pair">
         <figure class="photo reveal tilt-l">
           <img
-            src="photos/20261130_2022150.jpg"
+            data-enc="20261130_2022150.jpg"
             alt="Selfie by the decorated fireplace"
             loading="lazy"
           />
@@ -500,7 +513,7 @@
         </figure>
         <figure class="photo reveal tilt-r">
           <img
-            src="photos/20261210_204950.jpg"
+            data-enc="20261210_204950.jpg"
             alt="Christmas dinner with a Santa hat"
             loading="lazy"
           />
@@ -518,23 +531,23 @@
         </div>
         <div class="village-grid">
           <figure class="photo reveal tilt-l">
-            <img src="photos/20261220_153551.jpg" alt="Selfie in the busy Christmas village with the mountains behind" loading="lazy" />
+            <img data-enc="20261220_153551.jpg" alt="Selfie in the busy Christmas village with the mountains behind" loading="lazy" />
             <figcaption>That's the smile I fell in love with.</figcaption>
           </figure>
           <figure class="photo reveal tilt-r">
-            <img src="photos/20261220_183332.jpg" alt="Sitting at a wooden table with a half-eaten bread bowl by the lit-up shops" loading="lazy" />
+            <img data-enc="20261220_183332.jpg" alt="Sitting at a wooden table with a half-eaten bread bowl by the lit-up shops" loading="lazy" />
             <figcaption>Look how we ravaged that bread bowl.</figcaption>
           </figure>
           <figure class="photo reveal tilt-l">
-            <img src="photos/20261220_190927.jpg" alt="Selfie in front of a green door with a Christmas wreath" loading="lazy" />
+            <img data-enc="20261220_190927.jpg" alt="Selfie in front of a green door with a Christmas wreath" loading="lazy" />
             <figcaption>Found the prettiest door in the village. Still not the prettiest thing in the picture.</figcaption>
           </figure>
           <figure class="photo food reveal tilt-r">
-            <img src="photos/20261220_200849.jpg" alt="A plate of duck with sauce and greens" loading="lazy" />
+            <img data-enc="20261220_200849.jpg" alt="A plate of duck with sauce and greens" loading="lazy" />
             <figcaption>Overpriced duck.</figcaption>
           </figure>
           <figure class="photo food reveal tilt-l">
-            <img src="photos/20261220_200900.jpg" alt="A stew served in a clay dish" loading="lazy" />
+            <img data-enc="20261220_200900.jpg" alt="A stew served in a clay dish" loading="lazy" />
             <figcaption>I ended up eating half of it.</figcaption>
           </figure>
         </div>
@@ -545,7 +558,7 @@
     <section class="finale" id="finale">
       <figure class="finale-photo reveal">
         <img
-          src="photos/IMG-20260902-WA0052.jpg"
+          data-enc="IMG-20260902-WA0052.jpg"
           alt="Boyfriend making a heart with his hands"
           loading="lazy"
         />
@@ -585,6 +598,7 @@
       <p class="lb-cap"></p>
     </div>
 
+    <script src="unlock.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -1,3 +1,8 @@
 .DS_Store
 Thumbs.db
 *.swp
+
+# unencrypted photos: source for tools/encrypt-photos.mjs, never publish
+photos/
+# private notes
+changes.md

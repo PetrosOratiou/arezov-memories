@@ -293,3 +293,33 @@ footer { text-align: center; padding: 4rem 1rem 5rem; font-family: var(--hand); 
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   .hero-hearts, .snow { display: none; }
 }
+
+/* ---------- password gate ---------- */
+body.locked { overflow: hidden; }
+body.locked .name span { animation-play-state: paused; }
+.gate {
+  position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: 1.5rem;
+  background: radial-gradient(ellipse at 50% 40%, #fff6ee 0%, var(--paper) 55%, var(--paper-2) 100%);
+  transition: opacity .8s ease, visibility .8s;
+}
+.gate.open { opacity: 0; visibility: hidden; }
+.gate-card { width: min(100%, 380px); text-align: center; display: flex; flex-direction: column; gap: .9rem; }
+.gate-title { font-weight: 300; font-size: clamp(2.6rem, 9vw, 4rem); line-height: 1; letter-spacing: -.02em; margin-bottom: 1rem; font-variation-settings: "opsz" 144, "SOFT" 100; }
+.gate-card input[type="password"] {
+  font: inherit; font-size: 1.05rem; text-align: center; padding: .9rem 1.2rem; border-radius: 999px;
+  border: 1px solid rgba(138, 27, 58, .25); background: #fffaf5; color: var(--ink);
+}
+.gate-card input[type="password"]:focus { outline: 3px solid var(--blush); outline-offset: 2px; border-color: var(--rose); }
+.gate-card button {
+  font: inherit; font-size: 1.05rem; padding: .9rem 2rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--wine); color: #fff; box-shadow: 0 14px 30px -12px rgba(138,27,58,.7); transition: background .2s, transform .2s;
+}
+.gate-card button:hover:not(:disabled) { background: var(--rose); transform: translateY(-1px); }
+.gate-card button:disabled { opacity: .6; cursor: default; }
+.gate-card button:focus-visible { outline: 3px solid var(--blush); outline-offset: 3px; }
+.remember { font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); display: flex; gap: .5rem; align-items: center; justify-content: center; cursor: pointer; }
+.remember input { accent-color: var(--wine); }
+.gate-msg { font-family: var(--hand); font-size: 1.5rem; color: var(--rose); min-height: 2rem; }
+.shake { animation: shake .45s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
